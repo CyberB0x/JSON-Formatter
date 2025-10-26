@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📦 JSON Formatter</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Highlight.js -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+
+    <style>
+        body { background: #0d1117; color: #e6edf3; font-family: "JetBrains Mono", monospace; }
+        h2 { text-align: center; margin-top: 40px; color: #58a6ff; }
+        textarea {
+            background: #161b22; color: #e6edf3; border: 1px solid #30363d;
+            width: 100%; height: 200px; border-radius: 8px; padding: 10px;
+        }
+        pre {
+            background: #161b22; padding: 15px; border-radius: 8px;
+            border: 1px solid #30363d; overflow-x: auto; transition: 0.3s ease;
+        }
+        pre:hover { box-shadow: 0 0 10px #58a6ff33; }
+        .btn-primary {
+            background: #238636; border: none; transition: 0.2s;
+        }
+        .btn-primary:hover { background: #2ea043; }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <h2>📦 JSON Formatter</h2>
+        <form method="POST" class="mt-4">
+            <textarea name="json_data" placeholder='{"name": "John", "age": 30}'>{{ user_input }}</textarea>
+            <button type="submit" class="btn btn-primary w-100 mt-3">Format JSON</button>
+        </form>
+
+        {% if formatted_json %}
+        <div class="mt-4">
+            <h5>✅ Formatted JSON:</h5>
+            <pre><code class="language-json">{{ formatted_json }}</code></pre>
+        </div>
+        {% endif %}
+
+        {% if error %}
+        <div class="alert alert-danger mt-4">
+            ❌ Error: {{ error }}
+        </div>
+        {% endif %}
+    </div>
+
+    <script>hljs.highlightAll();</script>
+</body>
+</html>
